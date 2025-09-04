@@ -1,0 +1,37 @@
+##############PRIOR_SPECIFICATION#############################################
+1.  set_prior_cnw	sets up conjugate Normal-Wishart prior
+2.  set_prior_minnesota	set up Minnesota Prior
+3.  set_prior_ssvs	set up Stochastic Search Variable Selection Prior
+4.  set_prior_uninformative	set up uninformative prior
+##############ESTIMATION####################################################### 
+1.  bvar	Estimate a bayesian vector autoregressive model.
+2.  msvar	Estimate regime-switching models with fixed transition...
+3.  tvar	bayesian estimation of threshold VAR
+4.  ftvar	bayesian estimation of threshold VAR
+5.  favar	Factor-Augmented Vector Autoregression
+################FORECASTING####################################################
+1. forecast	forecasts for a bayesian VAR model
+2. cforecast	Conditional forecasts
+################IDENTIFICATION#################################################
+1. set_identification_cholesky	set cholesky identification
+2. set_identification_sign	set identification via sign restrictions
+###############STRUCTURAL ANALYSIS#############################################
+1. irf	Compute Impulse-Response Functions  
+2. fevd	Forecast error variance decompositio
+3. hd	Historical decompositions
+###########GRAPHIC_ANALYSIS####################################################
+1.  plot_density	posterior density plots
+2.  plot.fcbvar	plot forecasts
+3.  plot.fctvar	plot forecasts
+4.  plot.bvirf	Plotting Impulse-Response Functions
+5.  plot.msirf	plot impulse-response functions for regime switchi models
+6.  plot.tvirf	plot impulse-response functions threshold VAR-Models
+7.  tirf1	parallel compuation of irfs of tvars 
+8.  compirf	Function to draw one single path for the impulse-response... 
+9.  plotresids	plot residuals
+10. plot_trace	posterior trace plots
+11. plot_autocorr	autocorrelation of posterior draws
+###############ADDITIONAL#########################################################
+1. reexports	Objects exported from other packages
+2. USMonPol	Multivariate time series of federal funds rate, unemployment,...
+3. diag_geweke	Geweke Convergence diagnostics

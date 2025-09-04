@@ -1,0 +1,30 @@
+1.  bvar	Estimate a bayesian vector autoregressive model.
+2.  cforecast	Conditional forecasts
+3.  compirf	Function to draw one single path for the impulse-response...
+4.  diag_geweke	Geweke Convergence diagnostics
+5.  favar	Factor-Augmented Vector Autoregression
+6.  fevd	Forecast error variance decomposition
+7.  forecast	forecasts for a bayesian VAR model
+8.  ftvar	bayesian estimation of threshold VAR
+9.  hd	Historical decompositions
+10. irf	Compute Impulse-Response Functions
+11. msvar	Estimate regime-switching models with fixed transition...
+12. plot_autocorr	autocorrelation of posterior draws
+13. plot.bvirf	Plotting Impulse-Response Functions
+14. plot_density	posterior density plots
+15. plot.fcbvar	plot forecasts
+16. plot.fctvar	plot forecasts
+17. plot.msirf	plot impulse-response functions for regime switchi models
+18. plotresids	plot residuals
+19. plot_trace	posterior trace plots
+20. plot.tvirf	plot impulse-response functions threshold VAR-Models
+21. reexports	Objects exported from other packages
+22. set_identification_cholesky	set cholesky identification
+23. set_identification_sign	set identification via sign restrictions
+24. set_prior_cnw	sets up conjugate Normal-Wishart prior
+25. set_prior_minnesota	set up Minnesota Prior
+26. set_prior_ssvs	set up Stochastic Search Variable Selection Prior
+27. set_prior_uninformative	set up uninformative prior
+28. tirf1	parallel compuation of irfs of tvars
+29. tvar	bayesian estimation of threshold VAR
+30. USMonPol	Multivariate time series of federal funds rate, unemployment,...

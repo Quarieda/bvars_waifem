@@ -1,0 +1,213 @@
+##joergrieger/bvar: Estimation and forecasting of bayesian VAR models 
+library(bvars)
+data("USMonPol")
+bvar_raw <- read.csv("~/bvar3.csv", row.names=1)
+my_bvarData<- as.xts(bvar3, descr='my new xts object')
+##.............bvar.........................
+my_bvar<-bvar(mydata, priorObj, stabletest = FALSE, nreps = 15000,
+  burnin = 5000, nthin = 1)
+##..........................................................
+
+
+##.............conditional_forecast..................
+my_cond_forecat_<-cforecast(obj, forecastHorizon, id_obj, cfconds,interval= (0.05,0.95))
+##..........................................................
+
+##........Function to draw one single path for the impulse-response.........
+my_irf<-compirf(Alpha, Sigma, id_obj, nolags, intercept = TRUE, nhor)
+##............................................................................
+
+##.........................Geweke Convergence diagnostics..............
+my_diag<-diag_geweke(obj, frac1, frac2)
+## S3 method for class 'bvar'
+my_diag<-diag_geweke(obj, frac1, frac2)
+##......................................................................
+
+
+##.............Factor-Augmented Vector Autoregression.....................
+my_favar<-favar(data, priorObj, factordata, nreps, burnin, alpha, beta, tau2, c2,
+  li_prvar, priorm, stabletest = TRUE, nthin = 1)
+##...................................................................................
+
+
+##................FEVD...........................................................
+my_fevd<-fevd(obj, h = 12, id_obj = NULL, type = "general", normalize = TRUE)
+
+## S3 method for class 'bvar'
+my_fevd_bvar<-fevd(obj, h = 12, id_obj = NULL, type = "general", normalize = TRUE)
+
+## S3 method for class 'tvar'
+my_fevd_tvar<-fevd(obj, h = 12, id_obj = NULL, type = "general", normalize = TRUE)
+
+## S3 method for class 'msvar'
+my_fevd_msvar<-fevd(obj, h = 12, id_obj = NULL, type = "general", normalize = TRUE)
+##.....................................................................................
+
+
+##..................forecast for a bayesian VAR model....................................
+my_uncod_forecast<-forecast(obj, forecastHorizon = 16, interval = c(0.95, 0.05))
+
+## S3 method for class 'bvar'
+my_uncod_forecast_bvar<-forecast(obj, forecastHorizon = 16, interval = c(0.95,0.05))
+
+## S3 method for class 'msvar'
+my_uncod_forecast_msvar<-forecast(obj, forecastHorizon = 16, interval = c(0.05,0.95))
+
+## S3 method for class 'tvar'
+my_uncod_forecast_tvar<-forecast(obj, forecastHorizon, interval = c(0.05, 0.95))
+##.......................................................................................
+
+
+##...........................bayesian estimation of threshold VAR....................
+my_tvar_2<-ftvar(mydata, factordata, priorObj, thMax, thVar, nreps, burnin, nthin, stabletest, alpha, beta, tau2, c2, li_prvar, priorm)
+##.....................................................................................
+
+
+##............................HD............................................
+my_hd_bvar<-hd(obj)
+my_hd_msvar<-hd(obj)
+my_hd_tvar<-hd(obj)
+##.................................................................................
+
+
+
+##.......................Compute Impulse-Response Functions.............................
+my_irf_bvar<-irf(obj, id_obj, nhor = 12, ncores = 1, irfquantiles = c(0.05, 0.95))
+
+my_irf_favar<-irf(obj, id_obj, nhor = 12, ncores = 1, irfquantiles = c(0.05, 0.95))
+
+my_irf_ftvar<-irf(obj, id_obj, nhor = 12, ncores = 1, irfquantiles = c(0.05, 0.95))
+
+my_irf_msvar<-irf(obj, id_obj, nhor = 12, ncores = 1, irfquantiles = c(0.05, 0.95))
+
+my_irf_tvar<-irf(obj, id_obj, nhor = 12, ncores = 1, irfquantiles = c(0.05, 0.95))
+##......................................................................................
+
+
+##.......................Estimate regime-switching models with fixed transition........
+my_msvar<-msvar(mydata, priorObj, stabletest = FALSE, noregimes = 2,
+  nreps = 15000, burnin = 10000, nthin = 1)
+##.....................................................................................
+
+
+##..............................autocorrelation of posterior draws......................
+my_plot_autocorr<-plot_autocorr(obj, lag = 1, maxlag = 20)
+
+## S3 method for class 'bvar'
+my_plot_autocorr<-plot_autocorr(obj, lag = 1, maxlag = 20)
+##......................................................................................
+
+
+##..................Plotting Impulse-Response Functions................................
+## S3 method for class 'bvirf'
+plot(x)
+##....................................................................................
+
+
+##...........................posterior density plots.................................
+plot_density(obj, lag = 1, hpd = NULL)
+
+## S3 method for class 'bvar'
+my_bvar_post_density<-plot_density(obj, lag = 1, hpd = NULL)
+
+## S3 method for class 'msvar'
+my_msvar_post_density<-plot_density(obj, lag = 1, hpd = NULL, regime = 1)
+##......................................................................................
+
+
+##...................plot forecasts..................
+## S3 method for class 'fcbvar'
+plot(x)
+##...................................................
+
+
+##...................plot forecasts..................
+## S3 method for class 'fctvar'
+plot(x)
+##...................................................
+
+
+##.............plot impulse-response functions for regime switchi models................
+plot(x)
+##......................................................................................
+
+
+##.............plot residuals......................................
+my_residual_plot<-plot_residuals(obj)
+
+## S3 method for class 'bvar'
+my_residual_plot_bvar<-plot_residuals(obj)
+
+## S3 method for class 'msvar'
+my_residual_plot_msvar<-plot_residuals(obj)
+
+## S3 method for class 'tvar'
+my_residual_plot_tvar<-plot_residuals(obj)
+##...............................................................
+
+
+##................posterior trace plots........................
+my_post_trace_plot<-plot_trace(obj, lag = 1)
+
+## S3 method for class 'bvar'
+my_post_trace_plot_bvar<-plot_trace(obj, lag = 1)
+##.............................................................
+
+
+
+##..............plot impulse-response functions threshold VAR-Models...............
+## S3 method for class 'tvirf'
+plot(x)
+##.................................................................................
+
+
+##................................Identification&Functions&Description.....................................
+                   set_identification_cholesky()
+#This function creates an object of the class chol needed for the identification of structural. 
+#Identification of structural shocks is important for further analytic steps such as 
+#Impulse-Response-#Functions or Historical Decomposition. 
+#For a Cholesky-decomposition no further inputs are needed, however 
+#the ordering of variables in the VAR-model becomes important. 
+                   set_identification_sign(restrictions)
+#This functions creates an object of the class sign needed for the identification of structural shocks. 
+#Identification of structural shocks is needed for further analytic steps such as 
+#studying Impulse-Responses #or Historical Decomposition. 
+#Necessary input is a KxK-matrix with the sign restrictions, i.e. a positive or 
+#negative number. And K is the number of variables in the VAR-model. 
+#Sign-Restriction is implemented using #the Algorithm proposed by Rubio-Ramirez et al. (2010). 
+##.........................................................................................................
+
+
+
+##........................Prior_Specification_Function......................................................
+##Conjugate Normal Wishart/Minnesota/Uninformative/SSVS 
+##....................................conjugate Normal-Wishart prior........................................ 
+my_cnw<-set_prior_cnw(mydata = NULL, factordata = NULL, no_factors = 0,
+  coefprior = NULL, coefpriorvar = NULL, varprior = NULL,
+  varpriordof = NULL, nolags = 1, intercept = TRUE)
+##...............................Minnesota_Prior............................................................ 
+my_minn<-set_prior_minnesota(mydata, factordata = NULL, no_factors = 0, nolags,
+  intercept = TRUE, lambda1 = 1, lambda2 = 1, lambda3 = 1, lambda4 = 2)
+##.......................Stochastic Search Variable Selection.................................................
+my_ssvs<-set_prior_ssvs(mydata, factordata = NULL, no_factors = 0, nolags,
+     intercept = TRUE, tau, kappa)
+##........................Uninformative_Prior...............................................................
+my_uninfor<-set_prior_uninformative(mydata = NULL, factordata = NULL,
+  no_factors = 0, nolags = 1, intercept = TRUE)
+##...........................................................................................................
+
+
+##......................Parallel Computation of IRF_TVAR....................................................
+my_pc_irf_tvar<-tirf1(y, Alpha, Sigma, tart, thVar, thDelay, nolags, nhor, intercept,
+  bootrep, id_obj, K)
+##..........................................................................................................
+
+
+
+##.........................Bayesian Estimation of TVAR.....................................................
+my_tvar1<-tvar(mydata, priorObj, thMax = 2, thVar = 1, nreps = 1100,
+  burnin = 100, nthin = 1, stabletest = TRUE)
+##........................................................................................................
+
+
+
